@@ -1,5 +1,3 @@
-'use client';
-
 import React, { useState, useEffect } from 'react';
 import FlipMove from 'react-flip-move';
 import TodoItem, { type  Todo } from './TodoItem';

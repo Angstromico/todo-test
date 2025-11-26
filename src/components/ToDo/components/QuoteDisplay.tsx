@@ -1,5 +1,3 @@
-'use client';
-
 import React, { useEffect, useState } from 'react';
 
 interface Quote {
@@ -13,11 +11,11 @@ const QuoteDisplay: React.FC = () => {
   useEffect(() => {
     const fetchQuote = async () => {
       try {
-        const response = await fetch('https://type.fit/api/quotes');
+        const response = await fetch('https://zenquotes.io/api/random');
         const data = await response.json();
-        // The API returns an array of quotes. Pick one randomly.
-        const randomQuote = data[Math.floor(Math.random() * data.length)];
-        setQuote(randomQuote);
+        // The API returns an array with one random quote.
+        const randomQuote = data[0];
+        setQuote({ text: randomQuote.q, author: randomQuote.a });
       } catch (error) {
         console.error('Error fetching quote:', error);
         setQuote({
